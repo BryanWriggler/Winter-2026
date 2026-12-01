@@ -15,9 +15,10 @@
 #let eval(sizes) = $lr(|, size: #sizes)$ //when performing evaluation
 #let pm = $plus.minus$ //short hand notation for plus minus sign
 #let mp = $minus.plus$ //short hand notation for minus plus sign
-#let tensor = $times.circle$ //short hand notation for tensor
-#let langle = $angle.l$ //short hand notation for left angle
-#let rangle = $angle.r$ //short hand notation for right angle
+#let tensor = $times.o$ //short hand notation for tensor
+#let langle = $chevron.l$ //short hand notation for left angle
+#let rangle = $chevron.r$ //short hand notation for right angle
+#let sect = $inter$ //original notation for intersection
 
 //algebra
 #let Gal = math.upright[Gal] //galois

@@ -1,12 +1,19 @@
 \documentclass{article}
 \usepackage{../../Self_Style}
 
+\usetikzlibrary{cd}
+\tikzcdset{
+	ampersand replacement = \&
+}
+
 \title{Freyd Mitchell Embedding Theorem}
 \author{Zih-Yu Hsieh}
 \date{\today}
 
 \begin{document}
 \maketitle
+
+\tableofcontents
 
 The goal is to understand the way of embedding any small Abelian Category into the category of abelian groups $\Ab$, or even stronger, into the category of $R$-modules over some (not necessarily commutative) ring $R$.
 
@@ -24,7 +31,7 @@ First, let $\mathcal{A}$ be a category with a zero object (an object that's both
     Let $\phi:A\rightarrow B$ be a morphism in $\mathcal{A}$, a morphism $\ker(\phi):K\rightarrow A$ is a \textbf{kernel of $\phi$}, if $\phi\circ \ker(\phi)=0$, and for every morphism $f:K'\rightarrow A$ satisfying $\phi\circ f=0$, there exists a unique morphism $f':K'\rightarrow K$, such that $f = \ker(\phi)\circ f'$. Namely, the following diagram commutes:
     \begin{center}
     \begin{tikzcd}
-        K \ar[r,"\ker(\phi)"] & A \ar[r,"\phi"] & B\\
+        K \ar[r,"\ker(\phi)"] \& A \ar[r,"\phi"] \& B\\
         K' \ar[ru, "f"'] \ar[u, dashed, "\exists ! f' "] \ar[urr, "0"', bend right=20]
     \end{tikzcd}
     \end{center}
@@ -33,8 +40,8 @@ First, let $\mathcal{A}$ be a category with a zero object (an object that's both
     Similarly, a morphism $\coker(\phi):B\rightarrow C$ is a \textbf{cokernel of $\phi$}, if $\coker(\phi)\circ \phi=0$, and for every morphism $g:B\rightarrow C'$ satisfying $g \circ\phi=0$, there exists a unique morphism $g':C\rightarrow C'$, such that $g = g'\circ \coker(\phi)$. Namely, the following diagram commutes:
     \begin{center}
     \begin{tikzcd}
-        A \ar[r,"\phi"] \ar[drr,"0"', bend right=20] & B \ar[r,"\coker(\phi)"] \ar[dr,"g"'] & C \ar[d, dashed, "\exists ! g^\prime "]\\
-        && C'
+        A \ar[r,"\phi"] \ar[drr,"0"', bend right=20] \& B \ar[r,"\coker(\phi)"] \ar[dr,"g"'] \& C \ar[d, dashed, "\exists ! g^\prime "]\\
+        \& \& C'
     \end{tikzcd}
     \end{center}
 \end{defn}
@@ -170,7 +177,7 @@ Now, we'll define the ``addition'' on homsets:
     \begin{tikzcd}
         A \ar[r,"\begin{psmallmatrix}
             1_A\\1_A
-        \end{psmallmatrix}"] & A \oplus A \ar[r,"(f\ g)"] & B
+        \end{psmallmatrix}"] \& A \oplus A \ar[r,"(f\ g)"] \& B
     \end{tikzcd}
     \end{center}
     Another definition is the following:
@@ -178,7 +185,7 @@ Now, we'll define the ``addition'' on homsets:
     \begin{tikzcd}
         A \ar[r,"\begin{psmallmatrix}
             f\\g
-        \end{psmallmatrix}"] & B \oplus B \ar[r,"(1_B\ 1_B)"] & B
+        \end{psmallmatrix}"] \& B \oplus B \ar[r,"(1_B\ 1_B)"] \& B
     \end{tikzcd}
     \end{center}
 \end{defn}
@@ -325,30 +332,6 @@ The main goal of embedding is applying statements that're true in $\Ab$ to any v
     Finally, considering $\overline{\mathcal{A}}:=\bigcup_{i>=0}\mathcal{A}^i$, then it's a full subcategory (as the chain $\mathcal{A}^0 \subset \mathcal{A}^1 \subset ...$ has each subcategory being full). It's an Abelian category, because take any isomorphism (for instance, $1_A$ for $A\in\mathcal{A}^0$) it has kernel / cokernel being $0$; all morphism $\phi$ is contained in some $\mathcal{A}^i$, hence has kernels / cokernels in $\mathcal{A}^{i+1}$; and, all finite direct sums exists. So, we obtain a full small subcategory that's Abelian, and contains all $\{A_i\}_i$.
 \end{proof}
 
-With this notion, the category can be more controlled in the following sense:
-\begin{defn}
-    A category is \textbf{well-powered}, if the family of subobjects (i.e. equivalence classes of monomorphisms $A'\hookrightarrow A$, where the equivalence are stated by isomorphisms on $A'$ that commutes with the monomorphisms) forms a set.
-\end{defn}
-
-\hfil
-
-\begin{prop}
-    An Abelian Category that has a generator is well-powered.
-\end{prop}
-\begin{proof}
-    Let $G\in\mathcal{A}$ be a generator, and $A\in \mathcal{A}$ be any object. Then, given a nontrivial subobject $\iota:A'\hookrightarrow A$, the map $\iota\circ \_:\Hom_\mathcal{A}(G,A')\rightarrow \Hom_\mathcal{A}(G,A)$ is injective. 
-
-    \hfil
-
-    Hence, given $A'$ a subobject of $A$, it can be associated to a subgroup of $\Hom_\mathcal{A}(G,A)$ (namely the image of $\Hom_\mathcal{A}(G,A')$ under $\iota\circ\_$). 
-    
-    This is well-defined, as if $\iota_1:A'_1\hookrightarrow A$ and $\iota_2:A'_2\hookrightarrow A$ are two isomorphic subobjects, there exists isomorphism $\phi:A'_1\xrightarrow{\sim}A'_2$ such that $\iota_1 = \iota_2\circ \phi$. Hence, for any $f\in \Hom_\mathcal{A}(G,A'_1)$, $\iota_1\circ f = \iota_2\circ (\phi\circ f)$ (with $\phi\circ f\in \Hom_\mathcal{A}(G,A'_2$)), and conversely all $g\in \Hom_\mathcal{A}(G,A'_2)$ satisfies $\iota_2\circ g = \iota-1\circ (\phi^{-1}\circ g)$ (with$\phi^{-1}\circ g\in\Hom_\mathcal{A}(G,A'_1)$). This shows that $\iota_1\circ\_$ and $\iota_2\circ\_$ have the same set image, hence isomorphic subobject corresponds to the same subgroup in $\Hom_\mathcal{A}(G,A)$.
-
-    \hfil
-
-    Finally, any two non-isomorphic subobject can't have the same subgroup in $\Hom_\mathcal{A}(G,A)$
-\end{proof}
-
 \newpage
 
 \section{Special Case - Mitchell's Embedding Theorem:}
@@ -373,7 +356,7 @@ Now, here's the generalization to arbitrary Abelian category:
     \begin{center}
         \begin{tikzcd}
             P \ar[d,dashed,"\exists p^\prime"']\ar[dr,"p"]\\
-            A \ar[r,two heads, "f"'] & B
+            A \ar[r,two heads, "f"'] \& B
         \end{tikzcd}
     \end{center}
 \end{defn}
@@ -460,12 +443,16 @@ Which, we end up with the following property of projective generators:
 
     Which, for any nonzero object $A\in\mathcal{A}$, consider the following isomorphism using universality of direct sum:
     \begin{align}
-        \Hom_\mathcal{A}(\bigoplus_i P_i,A)\cong \bigoplus_i\Hom_\mathcal{A}(P_i,A)
+        \Hom_\mathcal{A}(\bigoplus_i P_i,A)\cong \prod_i\Hom_\mathcal{A}(P_i,A)
     \end{align}
     Because one $P_j$ is a generator, $\Hom_{\mathcal{A}}(P_j,A)$ is nontrivial, then the above homset is also nontrivial, showing $\bigoplus_i P_i$ is a generator.
 \end{proof}
 
-\newpage
+\hfil
+
+\hfil
+
+\hfil
 
 Now, let's state the theorem:
 \begin{thm}{(Mitchell)}
@@ -502,7 +489,7 @@ Now, let's state the theorem:
     
     Also, given any morphism $f:A\rightarrow B$, the canonical post-composition morphism $f\circ\_:(P,A)\rightarrow (P,B)$ is an $R$-module homomorphism by associativity of composition:
     \begin{align}
-        f \circ (\phi\dot r) = f\circ (\phi\circ r)=(f\circ \phi)\circ r = (f\circ \phi)\dot r
+        f \circ (\phi\dot r) = f\circ (\phi\circ r)=(f\circ \phi)\circ r = (f\circ \phi)\cdot r
     \end{align}
     
     Hence, this defines $(\overline{P},\_):\mathcal{A}'\rightarrow\RMod$ as an exact embedding.
@@ -518,8 +505,8 @@ Now, let's state the theorem:
     Then, applying the embedding $(\overline{P},\_)$, we get the following commutative diagram (with the two rows being exact):
     \begin{center}
         \begin{tikzcd}
-            0 \ar[r] & (\overline{P},K) \ar[r,"k\circ\_  "] & (\overline{P},\overline{P})=R \ar[d,dashed,"\exists g"'] \ar[r,"\overline{c}_A\circ\_"] & (\overline{P},A) \ar[d,"\overline{f}"] \ar[r] & 0\\
-            &&(\overline{P},\overline{P})=R\ar[r,"\overline{c}_B\circ\_"'] & (\overline{P},B)\ar[r] &0
+            0 \ar[r] \& (\overline{P},K) \ar[r,"k\circ\_  "] \& (\overline{P},\overline{P})=R \ar[d,dashed,"\exists g"'] \ar[r,"\overline{c}_A\circ\_"] \& (\overline{P},A) \ar[d,"\overline{f}"] \ar[r] \& 0\\
+            \& \&(\overline{P},\overline{P})=R\ar[r,"\overline{c}_B\circ\_"'] \& (\overline{P},B)\ar[r] \& 0
         \end{tikzcd}
     \end{center}
     Recall that $R$ is projective within $\RMod$, hence given epimorphism $\overline{c}_B\circ\_:R\twoheadrightarrow (\overline{P},B)$, and $\overline{f}\circ (\overline{c}_A\circ\_):R\rightarrow (\overline{P},B)$, there exists $g:R\rightarrow R$ for the above commutative diagram to commute.
@@ -529,8 +516,8 @@ Now, let's state the theorem:
     Now, going back to $\mathcal{A}'$, notice we have the following commutative diagram:
     \begin{center}
         \begin{tikzcd}
-            0 \ar[r] & K \ar[r,"k"] & \overline{P} \ar[d,"h"'] \ar[r,"\overline{c}_A"] & A \ar[r] & 0\\
-            &&\overline{P}\ar[r,"\overline{c}_B"'] & B\ar[r] &0
+            0 \ar[r] \& K \ar[r,"k"] \& \overline{P} \ar[d,"h"'] \ar[r,"\overline{c}_A"] \& A \ar[r] \& 0\\
+            \& \&\overline{P}\ar[r,"\overline{c}_B"'] \& B\ar[r] \&0
         \end{tikzcd}
     \end{center}
     Notice that $(\overline{c}_B\circ h)\circ k = 0$: Using \textbf{Proposition 3}, after applying the embedding we have the following equality on morphisms:
@@ -544,15 +531,15 @@ Now, let's state the theorem:
     Hence, as $\overline{c}_A$ is an epimorphism, it's also the cokernel of $k$, showing there exists unique $f:A\rightarrow B$, such that $\overline{c}_B\circ h =f\circ \overline{c}_A$:
     \begin{center}
         \begin{tikzcd}
-            0 \ar[r] & K \ar[r,"k"] & \overline{P} \ar[d,"h"'] \ar[r,"\overline{c}_A"] & A \ar[d,dashed,"\exists ! f"] \ar[r] & 0\\
-            &&\overline{P}\ar[r,"\overline{c}_B"'] & B\ar[r] &0
+            0 \ar[r] \& K \ar[r,"k"] \& \overline{P} \ar[d,"h"'] \ar[r,"\overline{c}_A"] \& A \ar[d,dashed,"\exists ! f"] \ar[r] \& 0\\
+            \& \&\overline{P}\ar[r,"\overline{c}_B"'] \& B\ar[r] \&0
         \end{tikzcd}
     \end{center}
     Now, apply the embedding to the square above, we get the following commutative diagram in $\RMod$:
     \begin{center}
         \begin{tikzcd}
-            (\overline{P},\overline{P})=R \ar[d,"h\circ\_ = g"'] \ar[r,"\overline{c}_A\circ\_"] & (\overline{P},A) \ar[d,"f\circ\_"]\\
-            (\overline{P},\overline{P})=R\ar[r,"\overline{c}_B\circ\_"'] & (\overline{P},B)
+            (\overline{P},\overline{P})=R \ar[d,"h\circ\_ = g"'] \ar[r,"\overline{c}_A\circ\_"] \& (\overline{P},A) \ar[d,"f\circ\_"]\\
+            (\overline{P},\overline{P})=R\ar[r,"\overline{c}_B\circ\_"'] \& (\overline{P},B)
         \end{tikzcd}
     \end{center}
     Notice that in one of the above diagrams, replacing $f\circ\_$ using $\overline{f}$ have the same diagram commute, hence we get the equality:
@@ -564,7 +551,7 @@ Now, let's state the theorem:
 
 \newpage
 
-\section{Functor Category and Grothendieck Category}
+\section{Functor Category, Grothendieck Category, and Representation Functor}
 
 After establishing the special case, the next approach will be embedding Abelian categories into a category that's bicomplete and with projective generator (or dually, embedd into bicomplete category with injective cogenerator using contravariant embedding).
 
@@ -574,7 +561,7 @@ Here is a candidate:
 \begin{defn}
     Let $\mathcal{A}$ be a smalll Abelian category, $\Ab$ be the category of Abelian groups. Then, denote $(\mathcal{A},\Ab)$ as the categroy of all additive functors from $\mathcal{A}$ to $\Ab$, with the objects being these functors, and morphisms being natural transformations.
 \end{defn}
-Of course, there are more to verify: Is it an Abelian category? Is it bicomplete? Does it have a projective generator?
+Of course, there are more to verify: Is it an Abelian category? Is it bicomplete? Does it have a projective generator? Let's answer the question one by one.
 
 \begin{thm}
     $(\mathcal{A},\Ab)$ is an Abelian category.
@@ -617,8 +604,8 @@ Of course, there are more to verify: Is it an Abelian category? Is it bicomplete
         Finally, it serves as a biproduct (which we'll prove only for product, as coproduct applies with the same proof): Take $\pi_1:F_1\oplus F_2\rightarrow F_i$ given by $\pi_{i,A} = (1_{F_1(A)}\ 0):F_1\oplus F_2(A)\rightarrow F_1(A)$ as the projection map of the $F_1(A)\oplus F_2(A)$ (similarly, $\pi_{2,A} = (0\ 1_{F_1(A)}):F_1\oplus F_2(A)\rightarrow F_2(A)$). It forms a natural transformation, because given any morphism $f:A\rightarrow B$, we have the following commutative diagram:
         \begin{center}
             \begin{tikzcd}
-                F_1(A)\oplus F_2(A) \ar[d,"F_1\oplus F_2(f)"'] \ar[r,"(1_{F(A)}\ 0)"] & F_1(A) \ar[d,"F_1(f)"]\\
-                F_1(B)\oplus F_2(B) \ar[r,"(1_{F(B)}\ 0)"'] & F_1(B)
+                F_1(A)\oplus F_2(A) \ar[d,"F_1\oplus F_2(f)"'] \ar[r,"(1_{F(A)}\ 0)"] \& F_1(A) \ar[d,"F_1(f)"]\\
+                F_1(B)\oplus F_2(B) \ar[r,"(1_{F(B)}\ 0)"'] \& F_1(B)
             \end{tikzcd}
         \end{center}
         Due to the following computation:
@@ -628,12 +615,453 @@ Of course, there are more to verify: Is it an Abelian category? Is it bicomplete
                 0 & F_2(f)
             \end{pmatrix} = F_1(f) = F_1(f)\circ (1_{F(A)}\ 0) = F_1(f)\circ \pi_{1,A}
         \end{align}
+        Finally, given any $G\in (\mathcal{A},\Ab)$ and two morphisms $\phi_1:G\rightarrow F_1$ and $f_2:G\rightarrow F_2$, for each object there exists morphisms $\phi_{1,A}:G(A)\rightarrow F_1(A)$ and $f_{2,A}:G(A)\rightarrow F_2(A)$, which gathers into a unique product map $p_A:G(A)\rightarrow F_1\oplus F_2(A)$ (where $p_A\circ \pi_{i,A} = f_{i,A}$ for each $i$). Notice the $p_A$'s collect into a natural transformation $p:G\rightarrow F_1\oplus F_2$, as given any morphism $f:A\rightarrow B$, we have:
+        \begin{center}
+            \begin{tikzcd}
+                G(A)\ar[d,"G(f)"'] \ar[rr,"f_{i,A}", bend left = 40] \ar[r,"p_A"] \& F_1\oplus F_2(A) \ar[d,"F_1\oplus F_2(f)"] \ar[r,"\pi_{i,A}"] \& F_i(A) \ar[d,"F_i(f)"]\\
+                G(B) \ar[r,"p_B"'] \ar[rr,"f_{i,B}"', bend right = 40] \& F_1\oplus F_2(B) \ar[r,"\pi_{i,B}"'] \& F_i(B)
+            \end{tikzcd}
+        \end{center}
+        Hence, because $\pi_{i,B}\circ (F_1\oplus F_2(f)\circ p_A) = \pi_{i,B} \circ (p_B\circ G(f))$ for each $i$, then the product property enforces $F_1\oplus F_2(f)\circ p_A = p_B\circ G(f)$, showing $p$ is a natural transformation.
 
+        And, the uniqueness of $p$ is established object wise, because on each object level $F_1\oplus F_2(A)$ is product $F_1(A)\oplus F_2(A)$.
 
         \hfil
 
-        \item[A2:] Given 
+        \item[A2:] Given any natural transformation $\phi:F\rightarrow G$, define $K(A):=\ker(\phi_A)$ (where $\phi_A:F(A)\rightarrow G(A)$). Then, notice for any morphism $f:A\rightarrow B$, the following diagram holds:
+        \begin{center}
+            \begin{tikzcd}
+                K(A) \ar[d,dashed,"\exists ! K(f)"'] \ar[r,hook,"\iota_A"] \& F(A) \ar[d,"F(f)"] \ar[r,"\phi_A"] \& G(A) \ar[d,"G(f)"]\\
+                K(B) \ar[r,hook,"\iota_B"'] \& F(B)\ar[r,"\phi_B"'] \& G(B)
+            \end{tikzcd}
+        \end{center}
+        The existence and uniqueness follows from the following equality:
+        \begin{align}
+            \phi_B\circ (F(f)\circ \iota_A) = G(f)\circ (\phi_A\circ \iota_A) = 0
+        \end{align}
+        Hence, $F(f)\circ \iota_A$ uniquely factors through kernel of $\phi_B$, or $K(B)$, defining the morphism $K(f):K(A)\rightarrow K(B)$.
+
+        This realizes $K$ as a functor with a natural inclusion $\iota:K\hookrightarrow F$. It satisfies the property as a kernel, since given any other natural transformation $\psi:H\rightarrow F$ such that $\phi\circ \psi = 0$, on each object level $(\phi\circ \psi)_A = \phi_A\circ \psi_A = 0$, hence $\psi_A$ uniquely factors through $K(A)$:
+        \begin{center}
+            \begin{tikzcd}
+                K(A) \ar[r,hook,"\iota_A"] \& F(A)\ar[r,"\phi_A"] \& G(A) \\
+                H(A) \ar[u,dashed,"\exists ! \overline{\psi}_A"] \ar[ru,"\psi_A"'] \ar[rru,"0"', bend right = 20]
+            \end{tikzcd}
+        \end{center}
+        Which, $\overline{\psi}_A$ gathers into a natural transformation $\overline{\psi}:H\rightarrow K$, due to the following diagram for any $f:A\rightarrow B$:
+        \begin{center}
+            \begin{tikzcd}
+                \& K(A) \ar[ddd,"K(f)"] \ar[r,hook,"\iota_A"] \& F(A) \ar[ddd,"F(f)"]\\
+                H(A) \ar[ddd,"H(f)"'] \ar[ur,"\overline{\psi}_A"] \ar[rru,"\psi_A"'] \\
+                \\
+                
+                \& K(B) \ar[r,hook,"\iota_B"] \& F(A)\\
+                H(B) \ar[ur,"\overline{\psi}_B"] \ar[rru,"\psi_B"'] 
+            \end{tikzcd}
+        \end{center}
+        Which, with $\iota_B$ be a monomorphism in $\Ab$, we have:
+        \begin{align}
+            \iota_B \circ (\overline{\psi}_B\circ H(f)) = \psi_B\circ H(f) = F(f)\circ \psi_A = (F(f)\circ \iota_A)\circ \overline{\psi}_A = \iota_B\circ (K(f)\circ \overline{\psi}_A)
+        \end{align}
+        Using left cancellative property of $\iota_B$, $K(f)\circ \overline{\psi}_A = \overline{\psi}_B\circ H(f)$, showing $\overline{\psi}$ is a natural transformation.
+
+        Because $\overline{\psi}:H\rightarrow K$ is unique so that $\psi = \iota\circ \overline{\psi}$, this verifies the universality of kernel.
+
+        \hfil
+
+        \item[A3:] A monomorphism is constructed object wise: It's clear that if a natural transformation $\phi:F\rightarrow G$ has each $\phi_A:F(A)\rightarrow G(A)$ being a monomorphism in $\Ab$, then $\phi$ is a monomorphism in $(\mathcal{A},\Ab)$ (as object wise it distinguishes natural transformations on each level, using the left cancellative property in $\Ab$).
+
+        For the converse, if $\phi:F\rightarrow G$ is a monomorphism, using (A2) we know kernel of $\phi$ $\iota:K\hookrightarrow F$ is constructed object wise as $K(A) := \ker(\phi_A)$, which $\phi\circ \iota = 0$ (using the kernel property) and $\phi$ being a monomorphism forces $\iota = 0$, in particular $K(A) = \bzero$ at all level. So, each $\phi_A$ is a monomorphism. 
+
+        Then, with monomorphism being equivalent to monomorphism on each level, using the dual notion of (A2) (the existence of cokernel by constructing it pointwise), then $\phi$ as a monomophism is a kernel of its own cokernel. This shows kernel $\iff$ monomorphism.
     \end{itemize}
 \end{proof}
+
+\hfil
+
+\begin{prop}
+    $(\mathcal{A},\Ab)$ is a bicomplete Abelian category.
+\end{prop}
+\begin{proof}
+    It suffices to verify all small product / coproduct, and equalizer / coequalizer exists. (Equivalently, verify all small fibre product / fibre coproduct exists, as final object is given by the zero functor already).
+
+    However, from the previous notion, it suggests that all of such limits are constructed object wise: Given $\{F_i\}_i$ a set of additive functors, we have:
+    \begin{itemize}
+        \item Product: $(\prod_{i}F_i)(A) := \prod_i F_i(A)$, and morphism $f:A\rightarrow B$ has $(\prod_i F_i )(f):= \prod_i F_i(f)$ as product map between $\prod_i F_i(A)\rightarrow \prod_i F_i(B)$ in $\Ab$.
+        \item Coproduct: $(\bigoplus_i F_i)(A) := \bigoplus_i F_i(A)$, and similar notion on the morphism as maps of coproducts in $\Ab$.
+    \end{itemize}
+    Going through some computation nuances as previous section, we indeed get they're the desired product / coproduct in $(\mathcal{A},\Ab)$. Finally, for fibre product / fibre coproduct, as in $\Ab$ they're constructed as subgroups of product / quotients of coproduct, apply the construction object wise we recover the fibre product / fibre coproduct in $(\mathcal{A},\Ab)$.
+\end{proof}
+
+\hfil
+
+\subsection{Grothendieck Categories}
+
+Before discussing the definition / equivalent formulation of Grothendieck Categories, it's necessary to discuss the notion of ``intersection / union'' in arbitrary category.
+
+For motivation, let's recall the situation for $\Sets$:
+\begin{exm}
+    Given a set $S$, with a small collection of subsets $\{S_i\hookrightarrow S\}$. Then, the intersection $\bigcap_i S_i\hookrightarrow S$ is a subset of all $S_i$'s that satisfies the following universal property:
+
+    \begin{itemize}
+        \item Given a subset $T \hookrightarrow S$, if $T\hookrightarrow S_i$ for all index $i$, then $T\hookrightarrow \bigcap_i S_i$. (i.e. $\bigcap_i S_i$ is the final object within the subsets contained in all $S_i$).
+    \end{itemize}
+
+    \hfil
+
+    Similarly, the union $\bigcup_i S_i \hookrightarrow S$ is a subset containing all $S_i$'s that satisfies the followin universal property:
+    \begin{itemize}
+        \item Given a subset $T\hookrightarrow S$, if $S_i\hookrightarrow T$ for all index $i$, then $\bigcup_i S_i\hookrightarrow T$. (i.e. $\bigcup_i S_i$ is the initial object within the subsets containing all $S_i$).
+    \end{itemize}
+\end{exm}
+
+In categorical language, we switch inclusion into monomorphism, and realize various monomorphisms up to isomorphism to classify subobjects. Then, we reach the following definition:
+\begin{defn}
+    Let $\mathcal{C}$ be a category, fix an object $S\in\mathcal{C}$, and a set of subobjects $\{A_i\hookrightarrow A\}_i$. 
+
+    The \textbf{intersection} $\bigcap_i S_i\hookrightarrow S$ (if exist) is a subobject that satisfies the universal property: 
+    \begin{itemize}
+        \item $\bigcap_i S_i$ is a subobject of all $S_j$'s, namely $\bigcap_i S_i \hookrightarrow S_j$ for all $j$, while $\bigcap_i S_i \hookrightarrow S = \bigcap_i S_i \hookrightarrow S_j \hookrightarrow S$ for all $j$.
+        \item Given any subobject $T\hookrightarrow S$ that satisfies the above property, it's a subobject of $\bigcap_i S_i$, namely there exists a monomorphism $T\hookrightarrow \bigcap_i S_i$, where $T\hookrightarrow S=T\hookrightarrow \bigcap_i S_i \hookrightarrow S$. (Note: the uniqueness is guaranteed by subobject property).
+    \end{itemize}
+
+    \hfil
+
+    Similarly, the \textbf{union} $\bigcup_i S_i$ (if exist) is a subobject that satisfies the universal property:
+    \begin{itemize}
+        \item All $S_j$ is a subobject of all $\bigcup_i S_i$, namely $S_j \hookrightarrow \bigcup_i S_i$ for all $j$, while $S_j \hookrightarrow S = S_j \hookrightarrow \bigcup_i S_i \hookrightarrow S$ for all $j$.
+        \item Given any subobject $T\hookrightarrow S$ that satisfies the above property, $\bigcup_i S_i$ is a subobject of $T$, namely there exists a monomorphism $\bigcup_i S_i \hookrightarrow T$, where $\bigcup_i S_i \hookrightarrow S=\bigcup_i S_i \hookrightarrow T \hookrightarrow S$. (Note: the uniqueness is guaranteed by subobject property again).
+    \end{itemize}
+\end{defn}
+
+\hfil
+
+We wish to observe similar notion for Abelian Category. 
+
+In the case of $\RMod$, given submodules $\{\iota_i:M_i\hookrightarrow M\}_i$, intersection $\bigcap_i M_i$ is constructed set wise, and it also satisfies the property as a fibre product of all inclusions:
+\begin{itemize}
+    \item Given any $R$-module $N$ and $R$-linear maps $\{f_i:N\rightarrow M_i\}_i$ such that $\iota_i\circ f_i = \iota_j\circ f_j$ for all $i,j$, then notice that $\im(f_i) \subseteq M_i \subseteq M$ for all $i$, hence $\im(f_i) \subseteq \bigcap_i M_i$, so one can view $f_i:N\rightarrow \bigcap_i M_i$; moreover, the condition that the maps agree pointwise implies $f_i=f_j$ for all $i,j$, showing $f:= f_i:N\rightarrow \bigcap_i M_i$ is a factorization of each $f_i$ through $\bigcap_i M_i$.
+
+    Finally, it's unique simply because $\ell_j:\bigcap_i M_i \hookrightarrow M_j$ for each $j$ is a monomorphism / injection, so with $\ell_j\circ f = f_j$ as a definition, $f$ must be unique. This establishes intersection as fibre product of inclusions in $\RMod$.
+\end{itemize}
+
+For union $\bigcup_i M_i$, it is constructed as the submodule generated by all $M_i$'s. Notice it can also be realized as suitable quotient of $\bigoplus_i M_i$:
+\begin{itemize}
+    \item Given each inclusions $h_j:M_j\hookrightarrow \bigcup_i M_i$, it generates a coproduct map $h:\bigoplus_i M_i \rightarrow \bigcup_i M_i$ (where $h((m_i)_i) = \sum_i h_i (m_i) = \sum_i m_i$, for $(m_i)_i\in \bigoplus_i M_i$ having only finitely many entries being nonzero), and notice that $h$ is surjective, because all elements $m\in \bigcup_i M_i$ are finite linear combinations of elements in $M_i$'s, say $m = \sum_i r_i m_i$ for finitely many $r_i m_i \in M_i$ being nonzero. Then, in that case $m =\sum_i h_i(r_i m_i) =  h((r_i m_i)_i)$.
+
+    This realizes $\bigcup_i M_i \cong \bigoplus_i M_i/\ker(h)$, which homologically it's the ``coimage'' of the coproduct map $h$.
+\end{itemize}
+
+\hfil
+
+Here's the notion in Abelian category:
+\begin{lem}
+    In arbitrary Abelian category $\mathcal{A}$, finite intersection / union exists.
+\end{lem}
+\begin{proof}
+    We'll mimic the proof in the case of $\RMod$. Let $S\in\mathcal{A}$ be an object, $\{\iota_i:S_i\hookrightarrow S\}_i$ be a (finite) list of subobjects of $S$.
+
+    \hfil
+
+    For intersection, we'll define $\bigcap_i S_i$ as the fibre product of all inclusion maps $\iota_i$'s. So, it has morphisms $\iota'_j:\bigcap_i S_i \hookrightarrow S_j$, that satisfies the following universality diagram:
+    \begin{center}
+            \begin{tikzcd}
+                A \ar[ddr,"f_j"', bend right = 20] \ar[drr,"f_i", bend left = 20] \ar[dr,dashed, "\exists ! f"]\\
+                \& \bigcap_i S_i \ar[d,hook,"\iota'_j"'] \ar[r,hook,"\iota'_i"] \& S_i \ar[d,hook,"\iota_i"]\\
+                \& S_j \ar[r,hook,"\iota_j"'] \& S
+            \end{tikzcd}
+        \end{center}
+    
+    Recall that pullback of monomorphisms are monomorphisms, so each $\iota'_j$ is a monomorphism. Now, given any subobject $\ell:T\hookrightarrow S$ with monomorphisms $\ell_j:T\hookrightarrow S_j$ such that $\iota_j\circ\ell_j = \ell$. Plugin $A:= H$ and each $f_j := \ell_j$ in the above diagram, we yield a unique morphism $\overline{\ell}:T\rightarrow \bigcap_i S_i$, such that each $\ell_j = \iota'_j\circ \overline{\ell}$; and, because $\ell_j$ is monomorphism, so is $\overline{\ell}$, which realizes $T$ as a subobject of $\bigcap_i S_i$, verifying the universality as intersection.
+
+    \hfil
+
+    \hfil
+
+    For union, consider the direct sum map $l:\bigoplus_i S_i \rightarrow S$, such that with inclusions $\ell_j:S_j\hookrightarrow \bigoplus_i S_i$, we have $l\circ \ell_j = \iota_j$. Then, we define $\bigcup_i S_i := \coim(i)$, which $\coim(i)$ is defined to be the cokernel of [kernel of $l$]. Which, using the canonical decomposition in Abelian category, it satisfies the following diagram (let $k:\ker(l)\hookrightarrow \bigoplus_i S_i$ be the inclusion of kernel of $l$, and $c:\bigoplus_i S_i \twoheadrightarrow \bigcup_i S_i$ be its corresponding cokernel):
+    \begin{center}
+        \begin{tikzcd}
+            \ker(l) \ar[r,hook,"k"] \& \bigoplus_i S_i \ar[d,two heads,"c"']\ar[r,"l"] \& S\\
+            \& \bigcup_i S_i \ar[ru,dashed, hook, "\exists ! \overline{l}"']
+        \end{tikzcd}
+    \end{center}
+    Which $\overline{\ell}$ is a monomorphism, which realizes $\bigcup_i S_i$ as a subobject of $S$.
+
+    \hfil
+
+    Notice that each $S_j$ is a subobject of $\bigcup_i S_i$, because consider $c\circ \ell_j:S_j\hookrightarrow \bigoplus_i S_i \twoheadrightarrow \bigcup_i S_i$, it satisfies the following:
+    \begin{align}
+        \overline{l}\circ (c\circ \ell_j) = l\circ \ell_j = \iota_j:S_j\hookrightarrow S
+    \end{align}
+    Which, with $\iota_j$ being monomorphism, so is $c\circ \ell_j$, verifying $S_j$ as subobject of $\bigcup_i S_i$.
+
+    \hfil
+
+    Now, suppose $h:T\hookrightarrow S$ is a subobject such that all index $j$ has monomorphism $h_j:S_j\hookrightarrow T$ satisfying $\iota_j = h\circ h_j:S_j\hookrightarrow T\hookrightarrow S$. Then, notice that we have a coproduct morphism $\overline{h}:\bigoplus_i S_i \rightarrow T$, such that $\overline{h}\circ \ell_j = h_j:S_j\hookrightarrow T$. Moreover, notice that $h \circ \overline{h} = l:\bigoplus_i S_i \rightarrow S$ (because $(h\circ \overline{h})\circ \ell_j = h\circ h_j = \iota_j = l\circ \ell_j$, so both $h\circ\overline{h}$ and $l$ satisfy the universality of the coproduct morphism).
+
+    Then, the above diagram can be extended to the following:
+    \begin{center}
+        \begin{tikzcd}
+            \ker(l) \ar[r,hook,"k"] \& \bigoplus_i S_i \ar[rr,"l",bend left = 40] \ar[d,two heads,"c"']\ar[r,"\overline{h}"] \& T \ar[r,hook,"h"]\& S\\
+            \& \bigcup_i S_i \ar[rru,dashed, hook, "\exists ! \overline{l}"']
+        \end{tikzcd}
+    \end{center}
+    Since $0=l\circ k=h\circ (\overline{h}\circ k)$, then with $h$ being a monomorphism, $\overline{h}\circ k=0$ by left cancellative property. As a result, since $c$ is a cokernel of $k:\ker(l)\hookrightarrow \bigoplus_i S_i$, there exists a unique morphism $\overline{h}':\bigcup_i S_i \rightarrow T$, such that $\overline{h} = \overline{h}'\circ c$. So, the diagram extends as follow:
+    \begin{center}
+        \begin{tikzcd}
+            \ker(l) \ar[rr,"0", bend left = 40] \ar[r,hook,"k"] \& \bigoplus_i S_i \ar[rr,"l",bend left = 40] \ar[d,two heads,"c"']\ar[r,"\overline{h}"] \& T \ar[r,hook,"h"]\& S\\
+            \& \bigcup_i S_i \ar[ru,dashed, "\exists ! \overline{h}'"'] \ar[rru,dashed, hook, "\exists ! \overline{l}"', bend right = 20]
+        \end{tikzcd}
+    \end{center}
+    With diagram chase, we realize $\overline{l} = h\circ \overline{h}'$. Then, with $\overline{l}$ being a monomorphism, so is $\overline{h}':\bigcup_i S_i \rightarrow T$. This realizes $\bigcup_i S_i$ as a subobject of $T$, and hence verify the universality of union.
+\end{proof}
+
+\hfil
+
+As a side note, if $\mathcal{A}$ in addition is bicomplete, then the above finite notion can be extend to arbitrary small collection of subobjects, using the exact same proof.
+
+\hfil
+
+Now, here's the definition:
+\begin{defn}
+    $\mathcal{A}$ a bicomplete Abelian category is called a \textbf{Grothendieck Category}, if it satisfies the property:
+    
+    Given $S\in\mathcal{A}$, any small totally ordered collection of subobjects $\{\iota_i:S_i\hookrightarrow S\}_i$ (i.e. given indices $i,j$, either $S_i\hookrightarrow S_j$ or vice versa), and other subobject $h:T\hookrightarrow S$, then intersection and arbitrary union are distributive:
+    \begin{align}
+        T\cap \left(\bigcup_i S_i\right)\cong \bigcup_i (T\cap S_i)
+    \end{align}
+    Which, the isomorphism is as subobject of $S$.
+\end{defn}
+
+\hfil
+
+\textbf{Remark:} Without assuming the subobjects being totally ordered, this even fails for general $\RMod$, which are the nicest Abelian categories one can consider:
+
+Given $\ZZ\oplus\ZZ$, let $H:= \ZZ (1,1)$, $A_1 := \ZZ (1,0)$, and $A_2:= \ZZ (0,1)$. Then, $A_1\cup A_2 = \ZZ\oplus\ZZ$ (as the basis $(1,0),(0,1)$ are contained in the union), so $H \cap (A_1\cup A_2) = H$.
+
+However, if consider individual intersection, $H\cap A_i = 0$, showing $(H\cap A_1)\cup (H\cap A_2) = 0$.
+
+\hfil
+
+Notice the functor category we're looking over is indeed one:
+\begin{thm}
+    $(\mathcal{A},\Ab)$ is a Grothendieck category.
+\end{thm}
+\begin{proof}
+    Recall that arbitrary coproduct / fibre product / cokernel of morphisms in this category are all constructed object wise. Then, the union / intersection (which only rely on these notions) are also constructed object wise:
+
+    Given $G\in (\mathcal{A},\Ab)$, small totally ordered collection of subfunctors $\{\iota_i:F_i\hookrightarrow G\}_i$, and another subfunctor $h:H\hookrightarrow G$, on each level $\{\iota_{i,A}:F_i(A) \hookrightarrow G(A)\}$ is a collection of totally ordered subgroup of $G(A)$ (similar for $h_A:H(A)\hookrightarrow G(A)$), hence:
+    \begin{itemize}
+        \item $(\bigcap_i F_i)(A) := \bigcap_i F_i(A) \hookrightarrow G(A)$.
+        \item $(\bigcup_i F_i)(A) := \bigcup_i F_i(A) \hookrightarrow G(A)$.
+    \end{itemize}
+    Since in $\Ab$, the intersection / union represents the intersection of subgroups / subgroup generated by the collection, one can verify it satisfies $H(A) \cap (\bigcup_i F_i(A)) = \bigcup_i (H(A) \cap F_i(A))$. Hence, $H\cap (\bigcup_i F_i) = \bigcup_i (H\cap F_i)$ object wise, so they agree. 
+\end{proof}
+
+\hfil
+
+Another important notion we wish to construct is ``preimage''. Consider the case in $\RMod$, if $f:M\rightarrow N$ is an $R$-linear map, then given any submodule $L\subseteq N$, the preimage $l:f^{-1}(L)\hookrightarrow M$ is the largest submodule that maps onto $L\cap \im(f)$. In particular, $\im(f\circ l)=L\cap \im(f)$.
+
+\hfil
+
+So, using image and some universality on size of submodule we can measure preimage, similar concepts also apply to Abelian category:
+\begin{defn}
+    Given Abelian category $\mathcal{A}$, a morphism $f:A\rightarrow B$, and a subobject $L\hookrightarrow B$, the \textbf{preimage of $L$} (if exists), is a largest subobject $l:f^{-1}(L) \hookrightarrow A$, such that $\im(f\circ l) = L\cap \im(f)$. Equivalently, $\coker(f\circ l) = \coker(\iota)$, where $\iota:L\cap \im(f)\hookrightarrow B$ is the subobject morphism.
+
+    (Note: Here largest means with respect to monomorphisms between subobjects as partial order, it's maximal).
+\end{defn}
+
+\hfil
+
+\begin{prop}
+    In Abelian category $\mathcal{A}$, preimage exists.
+\end{prop}
+\begin{proof}
+    First, for existence, let $L\hookrightarrow B$ be a subobject, which it generates subobject $\iota:L\cap \im(f)\hookrightarrow \im(f)$, and $i:\im(f)\hookrightarrow B$ So, $i\circ \iota:L\cap \im(f)\hookrightarrow B$ is the monomorphism defining the intersection as a subobject of $B$. Now, using canonical decomposition of morphisms on $f$, consider the fibre product $P$ as follow:
+    \begin{center}
+        \begin{tikzcd}
+            \&\& B\\
+            A \ar[rru,"f", bend left=20] \ar[r,two heads,"\overline{f}"] \& \im(f) \ar[ru,hook,"i"] \\
+            P \ar[u,hook,"\iota'"] \ar[r,two heads,"\overline{f}'"'] \& L\cap \im(f) \ar[u,hook,"\iota"'] \ar[uur, hook, "i\circ \iota"', bend right = 20]
+        \end{tikzcd}
+    \end{center}
+    Here, we claim that $P \cong f^{-1}(L)$.
+
+    \hfil
+
+    First, consider the cokernels $c:B\twoheadrightarrow \coker(i\circ \iota)$, and $c':B\twoheadrightarrow \coker(f\circ \iota')$, we want to claim the two are isomorphic. Let's extend the diagram as follow:
+    \begin{center}
+        \begin{tikzcd}
+            \&\& \coker(f\circ \iota')\\
+            \&\& B \ar[u,two heads, "c'"] \ar[r,two heads, "c"'] \& \coker(i\circ\iota)\\
+            A \ar[rru,"f", bend left=20] \ar[r,two heads,"\overline{f}"] \& \im(f) \ar[ru,hook,"i"] \\
+            P \ar[u,hook,"\iota'"] \ar[r,two heads,"\overline{f}'"'] \& L\cap \im(f) \ar[u,hook,"\iota"'] \ar[uur, hook, "i\circ \iota"', bend right = 20]
+        \end{tikzcd}
+    \end{center}
+    Notice here that $\overline{f}'$ is the pullback of $\overline{f}$, which is also an epimorphism (the property of fibre products in Abelian category).
+    \begin{itemize}
+        \item First, $c\circ (f\circ \iota') = c\circ (i\circ \iota)\circ \overline{f}' = 0$, showing $c$ uniquely factors through $c'$, hence there exists $r:\coker(f\circ \iota')\rightarrow \coker(i\circ \iota)$, where $c = r\circ c'$.
+        \item Conversely, $c'\circ (i\circ \iota) \circ \overline{f}' = c' \circ (f\circ \iota') = 0$. Which, as $\overline{f}'$ is an epimorphism, this enforces $c'\circ (i\circ \iota) = 0$, so $c'$ uniquely factors through $c$, there exists $r':\coker(i\circ \iota) \rightarrow \coker(f\circ \iota')$, such that $r'\circ c = c'$.
+    \end{itemize}
+    Then, with both $c,c'$ being epimorphisms, one can check $r\circ r'$ is identity on $\coker(f\circ \iota')$, and conversely $r'\circ r$ is identity on $\coker(i\circ\iota)$, showing the two cokernels are isomorphic, hence $\im(f\circ \iota') = \im(i\circ \iota') = L\cap \im(f)$.
+
+    \hfil
+
+    Then, to claim that $P$ is the largest subobject with this property, let $\ell:P'\hookrightarrow A$ be another subobject, where $\im(f\circ \ell) = L\cap \im(f)$. Then, using canonical decomposition on $\ell$, we get $f\circ \ell = (i\circ \iota) \circ \overline{f\circ \ell}$ for $\overline{f\circ \ell}:P'\twoheadrightarrow \im(\ell) = L\cap \im(f)$, and recall that $i\circ\iota:L\cap \im(f) = \im(\ell)\hookrightarrow B$ is the subobject morphism for the image. This generates the following diagram:
+    \begin{center}
+        \begin{tikzcd}
+            \&\&\& B\\
+            \& A \ar[rru,"f", bend left=20] \ar[r,two heads,"\overline{f}"] \& \im(f) \ar[ru,hook,"i"] \\
+            \& P \ar[u,hook,"\iota'"] \ar[r,two heads,"\overline{f}'"'] \& L\cap \im(f) \ar[u,hook,"\iota"'] \ar[uur, hook, "i\circ \iota"', bend right = 20]\\
+            P' \ar[uur,hook,"\ell", bend left = 20] \ar[urr, two heads, "\overline{f\circ\ell}"', bend right = 20]
+        \end{tikzcd}
+    \end{center}
+    Then, notice that $i\circ (\overline{f}\circ \ell) = f\circ \ell = i\circ(\iota \circ \overline{f\circ \ell})$, with $i$ being a monomorphism, then $\overline{f}\circ \ell = \iota\circ \overline{f\circ\ell}$. 
+
+    Hence, $P$ as a fibre product guarantees a unique morphism $\ell':P'\rightarrow P$, such that the following diagram holds:
+    \begin{center}
+        \begin{tikzcd}
+            \&\&\& B\\
+            \& A \ar[rru,"f", bend left=20] \ar[r,two heads,"\overline{f}"] \& \im(f) \ar[ru,hook,"i"] \\
+            \& P \ar[u,hook,"\iota'"] \ar[r,two heads,"\overline{f}'"'] \& L\cap \im(f) \ar[u,hook,"\iota"'] \ar[uur, hook, "i\circ \iota"', bend right = 20]\\
+            P' \ar[ur,dashed,"\exists ! \ell'"] \ar[uur,hook,"\ell", bend left = 20] \ar[urr, two heads, "\overline{f\circ\ell}"', bend right = 20]
+        \end{tikzcd}
+    \end{center}
+    Finally, because $\ell = \iota'\circ \ell'$, then $\ell'$ is a monomorphism, recognizing $P'$ as a subobject of $P$, showing $P$ is indeed the largest subobject with such property, hence $P=f^{-1}(L)$.
+\end{proof}
+
+\hfil
+
+For Grothendieck Category, we can claim something stronger:
+\begin{prop}
+    For a Grothendieck Category $\mathcal{A}$, preimage satisfies the following property:
+
+    If $f:A\rightarrow B$ is a morphism, $\{\iota_i:B_i\hookrightarrow B\}_i$ is a small totally ordered subobject, then $f^{-1}(\bigcup_i B_i) \cong \bigcup_i f^{-1}(B_i)$ as subobject of $A$. 
+\end{prop}
+\begin{proof}
+    
+\end{proof}
+
+\hfil
+
+\hfil
+
+\subsection{Representation Functor}
+This section, the main goal is establishing tools to show $(\mathcal{A},\Ab)$ is fully Abelian.
+
+\hfil
+
+\begin{defn}
+    Given an Abelian category $\mathcal{A}$, the \textbf{Representation Functor} is the functor $H:\mathcal{A}^\Op\rightarrow (\mathcal{A},\Ab)$ by $H(A):= \Hom_\mathcal{A}(A,\_)$ (denote as $(A,\_)$ afterward). And, given morphism $f:B\rightarrow A$, it generates natural transformation $H(f):(A,\_)\rightarrow (B,\_)$, such that given any $C$, we have $H(f)_C = \_\circ f:(A,C)\rightarrow (B,C)$ be the pre-composition map.
+\end{defn}
+
+One can check this indeed forms a natural transformation, and this definition respects composition, hence forming $H$ as a functor. Sometimes we'll denote $H^A:= H(A)$ to better detnote it 
+
+Similar to $\Hom(A,\_)$ as a functor, $H$ also has the left-exactness:
+\begin{prop}
+    The functor $H:\mathcal{A}^\Op \rightarrow (\mathcal{A},\Ab)$ is a left-exact functor.
+\end{prop}
+\begin{proof}
+    Let $A'\xrightarrow{f} A\xrightarrow{g} A''\rightarrow 0$ be a right-exact sequence in $\mathcal{A}$ (which is a left-exact sequence in $\mathcal{A}^\Op$), it generates a sequence $0\rightarrow (A'',\_)\xrightarrow{H(g)} (A,\_)\xrightarrow{H(f)} (A',\_)$ in $(\mathcal{A},\Ab)$.
+
+    Which, recall that exactness is checked object wise in $(\mathcal{A},\Ab)$. For each $B\in\mathcal{A}$, notice that $0\rightarrow (A'',B)\xrightarrow{\_\circ g}(A,B)\xrightarrow{\_\circ f}(A',B)$ is an exact sequence (as $(\_,B):\mathcal{A}^\Op \rightarrow \Ab$ is a left exact functor), this verifies the exactness in the functor category.
+\end{proof}
+
+\hfil
+
+Now, given any $A\in\mathcal{A}$, and any additive functor $F\in (\mathcal{A},\Ab)$. We can consider the group of natural transformations $(H^A,F)$, where each $\eta\in (H^A,F)$ is a natural transformation $(A,\_)\rightarrow F$, which has an associated group homomorphism $\eta_A:H^A(A) = (A,A)\rightarrow F(A)$. And, because it has identity $1_A \in (A,A)$, we can consider $\eta_A (1_A) \in F(A)$.
+
+The map $y_{A,F}:(H^A,F)\rightarrow F(A)$ given by $\eta\mapsto \eta_A(1_A)$ is a group homomorphism, and it's called the \textbf{Yoneda Function} corresponding to object $A$ and functor $F$. (Unfortunately I forgot how to type that fancy Japanese character...maybe we can add it back later).
+
+\hfil
+
+We wish to further establish the properties of the Yoneda function, specifically as natural isomorphism between two (yet to be defined) functors. Let's define them first:
+\begin{defn}
+    Let $D:\mathcal{A}\times (\mathcal{A},\Ab)\rightarrow \Ab$ be defined as $D(A,F) := (H^A,F)\in\Ab$, and given a pair of morphisms $f:A\rightarrow B$ and $\eta:F\rightarrow G$, define the morphism of pair $D(f,\eta):D(A,F)=(H^A,F)\rightarrow (H^B,G)=D(B,G)$ by: 
+    \begin{align}
+        D(f,\eta):= (H^A,F)\xrightarrow{\_\circ H(f)}(H^B,F)\xrightarrow{\eta\circ\_}(H^B,G)
+    \end{align}
+    where $H(f):H^B\rightarrow H^A$ as defined before.
+    
+    Equivalently, it can also be defined as $(H^A,F)\xrightarrow{\eta\circ\_}(H^A,G) \xrightarrow{\_\circ H(f)}(H^B,G)$. This defines $D$ as a functor.
+
+    \hfil
+
+    Similarly, let $E:\mathcal{A}\times (\mathcal{A},\Ab)\rightarrow\Ab$ be the \textbf{Evaluation Functor}, defined as $E(A,F):= F(A)\in\Ab$, and given the morphism notation as above, define the morphism of pair $E(f,\eta):E(A,F)=F(A)\rightarrow G(B)=E(B,G)$ by:
+    \begin{align}
+        E(f,\eta):= F(A)\xrightarrow{\eta_A}G(A)\xrightarrow{G(f)} G(B) 
+    \end{align}
+    Equivalently, it can also be defined as $F(A)\xrightarrow{F(f)}F(B)\xrightarrow{\eta_B}G(B)$, due to the natural transformation property of $\eta$. This also defines $E$ as a functor.
+\end{defn}
+
+\hfil
+
+Here, we can recognize $y_{A,F}:D(A,F) = (H^A,F)\rightarrow F(A) = E(A,F)$ as something stronger:
+\begin{prop}
+    The Yoneda function collects to a natural transformation $y:D\rightarrow E$.
+\end{prop}
+\begin{proof}
+    Given $f:A\rightarrow B$ in $\mathcal{A}$, and $\eta:F\rightarrow G$ in $(\mathcal{A},\Ab)$, consider the following diagram:
+    \begin{center}
+        \begin{tikzcd}
+            D(A,F) \ar[d,"{D(f,\eta)}"'] \ar[r,"{y_{A,F}}"] \& E(A,F) \ar[d,"{E(f,\eta)}"]\\
+            D(B,G) \ar[r,"{y_{B,G}}"'] \& E(B,G)
+        \end{tikzcd}
+    \end{center}
+    For the top right morphism, we have: 
+    \begin{align}
+        \mu \mapsto \mu_A (1_A)\mapsto \eta_B\circ F(f)\circ \mu_A (1_A)
+    \end{align}
+    on the other hand, the bottom left morphism has: 
+    \begin{align}
+        \mu \mapsto \eta\circ\mu\circ H(f) \mapsto (\eta\circ\mu\circ H(f))_B (1_B) = \eta_B\circ \mu_B \circ (\_\circ f)(1_B) = \eta_B\circ \mu_B(f)
+    \end{align}
+    Using the fact that $\mu\in (H^A,F)$ and $\eta$ are both natural transformations, we get the following diagram:
+    \begin{center}
+        \begin{tikzcd}
+            H^A(A) = (A,A) \ar[d,"f\circ \_"'] \ar[r,"\mu_A"] \& F(A)\ar[d,"F(f)"] \ar[r,"\eta_A"] \& G(A)\ar[d,"G(f)"]\\
+            H^A(B)=(A,B) \ar[r,"\mu_B"'] \& F(B) \ar[r,"\eta_B"'] \& G(B)
+        \end{tikzcd}
+    \end{center}
+    Which, $\eta_B\circ F(f)\circ \mu_A(1_A) = \eta_B \circ \mu_B \circ (f\circ\_)(1_A) = \eta_B\circ \mu_B (f)$, so the two morphism agrees, showing $y$ is indeed a natural transformation.
+\end{proof}
+
+This is also called \textbf{Yoneda Transformation} $y:D\rightarrow E$. Furthermore, Yoneda transformation has the following property:
+\begin{thm}{Yoneda Lemma}
+    $y$ is a natural isomorphism, showing $D(A,F)=(H^A, F)\cong F(A)$ for any $A\in \mathcal{A}$ and $F\in(\mathcal{A},\Ab)$.
+\end{thm}
+\begin{proof}
+    cf. proof for Yoneda lemma in general. (I'll probly copy and paste it here later...)
+\end{proof}
+
+\hfil
+
+Finally, here are two theorems regarding the embedding:
+\begin{thm}
+    $\bigoplus_{A\in\mathcal{A}}H^A$ is a projective generator for $(\mathcal{A},\Ab)$.
+\end{thm}
+\begin{proof}
+    Consider the natural isomorphism for any $F\in(\mathcal{A},\Ab)$:
+    \begin{align}
+        (\bigoplus_{A\in\mathcal{A}}H^A, F)\cong \prod_{A\in\mathcal{A}}(H^A,F)\cong \prod_{A\in\mathcal{A}}F(A)
+    \end{align}
+    The first isomorphism is by corpoduct property, and the second isomorphism by Yoneda Lemma. Which, notice that if $0\rightarrow F\rightarrow G\rightarrow H \rightarrow 0$ is exact, all $A\in\mathcal{A}$ has $0\rightarrow F(A)\rightarrow G(A)\rightarrow H(A)\rightarrow 0$ being exact, hence the product $0\rightarrow \prod_{A\in\mathcal{A}}F(A)\rightarrow \prod_{A\in\mathcal{A}}G(A)\rightarrow\prod_{A\in\mathcal{A}}H(A)\rightarrow 0$ is also exact.
+
+    This shows that $(\bigoplus_{A\in\mathcal{A}}H^A,\_):(\mathcal{A},\Ab)\rightarrow \Ab$ is an exact functor, hence $\bigoplus_{A\in\mathcal{A}}H^A$ is a projective object.
+
+    \hfil
+
+    On the other hand, it's a generator because if $F\neq \overline{\bzero}$, then there exists $A\in\mathcal{A}$ such that $F(A)\neq 0$, showing the product is also nontrivial. With this condition in mind, apply \textbf{Lemma 1} to show the result.
+\end{proof}
+
+\hfil
+
+\begin{thm}
+    Th representation functor $H:\mathcal{A}^\Op\rightarrow (\mathcal{A},\Ab)$ is a full embedding.
+\end{thm}
+\begin{proof}
+    Using Yoneda Transformation, we have $(H^A,H^B) \cong H^B(A) = (B,A)$, which agrees with the maps on homset generated by $H$.
+\end{proof}
+
 
 \end{document}
