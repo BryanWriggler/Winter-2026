@@ -556,7 +556,8 @@
 
 \
 
-= ND//18
+= 
+D//18
 #problem[
   Let $f:X->Y$ be a continuous map of topological spaces. Show that for any sheaf $F$ on $X$ there is a natural map $f^(-1)f_* F->F$, and for any sheaf $G$ on $Y$ there is a natural map $G->f_* f^(-1)G$. Use these maps to show that there is a natural bijection of sets, for any sheaves $F$ on $X$ and $G$ on $Y$,
   $ Hom_(Sh(X)) (f^(-1)G,F)=Hom_(Sh(Y)) (G,f_* F). $
@@ -645,5 +646,6 @@
                colim_(V supset.eq f
                (f^(-1)(U)))G(V) edge(->, script(colim ell), #right) & colim_(V supset.eq f(f^(-1)(U)))f_* F(V) edge(->, script(f_* phi), #right) & f_* F(U).
              $)
-    #set align(left)
+    #set align(left) 
+    So, it indeed agrees with $ell$, showing $Phi Psi(G->^ell f_* F)= G->^ell f_* F$.
 ] 
