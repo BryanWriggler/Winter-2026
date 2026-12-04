@@ -636,5 +636,14 @@
     t can be rewritten as follows:
     $ &G->^(psi^Sh)f_* f^(-1)G ->^(f_* f^(-1)ell)f_* f^(-1)f_* F ->^(f_* phi^Sh)f_* F\
     =&G->^(psi)f_* f^(-1)_("pre")G ->^(f_* alpha)f_* f^(-1)G->^(f_* f^(-1)ell)f_* f^(-1)f_* F->^(f_* phi^Sh)f_* F\
-    =& G->^(psi)f_* f^(-1)_("pre")G ->^(f_* f^(-1)_("pre")ell)f_* f^(-1)_("pre") f_* F ->^(f_* alpha') f_* f^(-1)f_* F ->^(phi^Sh) F $
+    =& G->^(psi)f_* f^(-1)_("pre")G ->^(f_* f^(-1)_("pre")ell)f_* f^(-1)_("pre") f_* F ->^(f_* alpha') f_* f^(-1)f_* F ->^(f_* phi^Sh) f_* F\
+    =& G->^(psi)f_* f^(-1)_("pre")G->^(f_* f^(-1)_("pre")ell)f_* f^(-1)_("pre") f_* F ->^(f_* phi)f_* F. $
+    Now, we claim that this map is precisely $ell$. On each open set $U subset.eq Y$, notice it is given as follows:
+    #set align(center)
+    #diagram($
+               G(U) edge("d",->, script(iota_U)) edge(->, script(ell)) & f_* F(U) edge("d",->, script(iota_U)) edge("dr", "=")\
+               colim_(V supset.eq f
+               (f^(-1)(U)))G(V) edge(->, script(colim ell), #right) & colim_(V supset.eq f(f^(-1)(U)))f_* F(V) edge(->, script(f_* phi), #right) & f_* F(U).
+             $)
+    #set align(left)
 ] 
