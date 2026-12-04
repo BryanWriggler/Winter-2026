@@ -536,11 +536,105 @@
 
 \ 
 
-= ND //17
+= D //17
 #problem[
   Let $X$ be a topological space, let $p$ be a point, and let $A$ be an abelian group. Define a sheaf $i_p (A)$ on $X$ as follows: 
   $ i_p (A)(U) = cases(
     A quad & p in U,
     0 & "otherwise"
   ). $
-][]
+  Verify that the stalk of $i_p (A)$ is $A$ at every point $q in overline({p})$, and $0$ elsewhere, where $overline({p})$ denotes the closure of the set consisting of the point $p$. (So it's named #emph[skyscraper sheaf]).
+
+  Show that this sheaf could also be described as $i_* cal(A)$, where $cal(A)$ denotes the constant sheaf of $A$ on the closed subspace $overline({p})$, and $i:overline({p})->X$ is the inclusion.
+][
+  We first show the agreement. For each open set $U subset.eq X$, suppose $p in U$, then we see $i_* cal(A)(U) = cal(A) (i^(-1)(U)) = A$ (because $overline({p})$ is irreducible, so any nonempty open set is connected). On the other hand, if $p in.not U$, then $i_* cal(A) (U)=cal(A) (i^(-1)(U)) = cal(A)(emptyset)=0$. This shows the agreement.
+
+  \ 
+
+  Now, about the stalk, for any point $q in overline({p})$, all of its neighborhood $q in U subset.eq X$ must satisfy $p in U$ (because $q$ is in the closure of ${p}$, all neighborhood intersects it). As a result, $(i_p (A))_q = colim_(U in.rev q)i_p (A)(U) = colim_(U in.rev q)A = A$. Conversely, for any $q in.not overline({p})$, take $U:= X\\overline({p})$ (which is a neighborhood of $q$), we see that for any open neighborhood $q in V subset.eq X$, it restricts to $V sect U$ that doesn't contain $p$ (as $p in.not U$), so $i_p (A)(V sect U)=0$, showing $0$ is cofinal in $colim_(V in.rev q)i_p (A)(U)$, so the direct limit is $0$. 
+]
+
+\
+
+= ND//18
+#problem[
+  Let $f:X->Y$ be a continuous map of topological spaces. Show that for any sheaf $F$ on $X$ there is a natural map $f^(-1)f_* F->F$, and for any sheaf $G$ on $Y$ there is a natural map $G->f_* f^(-1)G$. Use these maps to show that there is a natural bijection of sets, for any sheaves $F$ on $X$ and $G$ on $Y$,
+  $ Hom_(Sh(X)) (f^(-1)G,F)=Hom_(Sh(Y)) (G,f_* F). $
+  Hence $f^(-1) tack.l f_*$ is an adjoint pair.
+][
+  Throughout this, we'll construct the case for the inverse image presheaf (instead of the sheafified version), as it is more natural.
+
+  \ 
+
+  #text(weight: "bold")[I. Natural Map on $X$:]
+
+  For each open subset $U subset.eq X$, notice that $f^(-1)_("pre")f_* F$ in presheaf version has the following description:
+  $ f^(-1)_("pre")f_* F(U) := colim_(V supset.eq f(U))f_* F(V) = colim_(V supset.eq f(U))F(f^(-1)(V)). $
+  Which, since $V supset.eq f^(-1)(U)$ implies $f^(-1)(V) supset.eq U$, then there is a natural restriction map $F(f^(-1)(V))-> F(U)$; moreover, it preserves the direct system structure, as if $V supset.eq V' supset.eq f(U)$ (implies $f^(-1)(V) supset.eq f^(-1)(V') supset.eq U$), then $F(f^(-1)(V))->F(U) = F(f^(-1)(V))->F(f^(-1)(V'))->F(U)$. Hence, it factors to a unique map $f^(-1)_("pre")f_* F(U) -> F(U)$.
+
+  It's a routine check that this defines a map of presheaf $f^(-1)_("pre")f_* F->F$, using the fact that if $U supset.eq U'$, then for any $V supset.eq f(U)$ it naturally contains $f(U('))$ also. Hence, the following diagram commutes:
+  #set align(center)
+  #diagram($
+             F(f^(-1)(V)) edge(->) edge("d",->) & F(U) edge("d",->)\
+             F(f^(-1)(V)) edge(->) & F(U').
+           $)
+  #set align(left)
+  Which, the top $V$ takes direct limit over $V supset.eq f(U)$ and the bottom $V$ takes direct limit over $V supset.eq f(U')$, we get the desired commutativity and hence a map $phi:f^(-1)_("pre")f_* F->F$. Finally, sheafify this map to get the sheaf version $phi^Sh:f^(-1)f_* F->F$.
+
+  \ 
+
+  #text(weight: "bold")[II. Natural Map on $Y$:]
+
+  For all $U subset.eq Y$ open, notice that $f_* f^(-1)_("pre")G$ in presheaf version has the following description:
+  $ f_* f^(-1)_("pre")G(U) = f^(-1)_("pre")G(f^(-1)(U)) = colim_(V supset.eq f(f^(-1)(U)) G(V). $
+  Which, since $U supset.eq f(f^(-1)(U))$, there is a natural map $G(U) -> f_* f^(-1)_("pre")G(U)$ via inclusion. One again can check that this induces a map $psi:G->f_* f^(-1)_("pre")G$. Then, compose with $f_* alpha$ (where $alpha:f^(-1)_("pre")G->f^(-1)G$ is the sheafification map), (with an abuse of notation on $Sh$) we get $psi^Sh:G->f_* f^(-1)G$.
+
+  \ 
+
+  #text(weight: "bold")[III. Map between homsets:]
+
+  First, we define $Phi:Hom_(Sh(X))(f^(-1)G,F)-> Hom_(Sh(Y))(G,f_* F)$ by
+  $ Phi(f^(-1)G->^h F):= G->^(psi^Sh)f_* f^(-1)G ->^(f_* h)f_* F. $
+  On the other hand, we also define $Hom_(Sh(X))(f^(-1)G,F)<- Hom_(Sh(Y))(G,f_* F):Psi$ by 
+  $ Psi(G->^ell f_* F):= f^(-1)G ->^(f^(-1)ell)f^(-1)f_* F ->^(phi^Sh)F. $
+  Now, it's a looooong tedious check that they're mutual inverses of each other.
+
+  + $Psi Phi (f^(-1)G->^h F) = f^(-1)G->^(f^(-1)psi^Sh)f^(-1)f_*f^(-1)G->^(f^(-1)f_* h)f^(-1)f_* F ->^(phi^(Sh)) F$. Which, we'll read off the computation by viewing $h$ as a map $h_("pre"):f^(-1)_("pre")G->^alpha f^(-1)G->^h F$ by abusing sheafification's universality. Then, notice the above can be considered as follows:
+    $ &f^(-1)_("pre")G->^(f^(-1)_("pre")(psi^Sh)) f^(-1)_("pre")f_*f^(-1)G->^(f^(-1)f_* h)f^(-1)_("pre")f_* F->^(phi)F\
+    =& f^(-1)_("pre")G ->^(f^(-1)_("pre") psi)f^(-1)_("pre")f_*f^(-1)_("pre")G ->^(f^(-1)_("pre")f_* alpha)f^(-1)_("pre")f_* f^(-1)G ->^(f^(-1)_("pre")f_* h)f^(-1)_("pre") f_* F->^(phi)F\
+    =& f^(-1)_("pre")G->^(f^(-1)_("pre")psi)f^(-1)_("pre")f_* f^(-1)_("pre")G->^(f^(-1)_("pre")f_* h_("pre"))f^(-1)_("pre")f_* F->^phi F. $
+    Now, we claim that this map is precisely $h_("pre")$. To do this, we can only run through the definition...which looks like the following for all $U subset.eq X$:
+    $ colim_(V supset.eq f(U))G(V)&-> colim_(V supset.eq f(U))f^(-1)_("pre")G(f^(-1)(V))\
+    &->^(colim f_* h_("pre"))colim_(V supset.eq f(U))F(f^(-1)(V))\
+    &->^(phi) F(U). $
+    Which, given any $V supset.eq f(U)$, if include $G(V)$ into the first factor (which is an injection), we see it reduces to the following diagram:                           
+    #set align(center)
+    #diagram($
+               G(V) edge("dd","hook->", script(iota_V), #right) edge("=") & G(V) edge("d","hook->",script(iota_V))\
+                & f^(-1)_("pre")G(f^(-1)(V)) edge("d","hook->", script(iota_V)) edge(->, script(h_("pre"))) & F(f^(-1)(V)) edge("d","hook->", script(iota_(f^(-1)(V)))) edge("dr",->, script("res"))\ 
+               colim_(V supset.eq f(U))G(V) edge(->) & colim_(V supset.eq f(U))f^(-1)_("pre")G(f^(-1)(V)) edge(->, script(colim f_* h_("pre")), #right) & colim_(V supset.eq f^(-1)(U))F(f^(-1)(V)) edge(->, script(phi), #right) & F(U).
+             $)
+    #set align(left)
+    Which, notice that this agrees with the case of $f^(-1)_("pre")G->^(h_("pre"))F$, because of the following diagram:
+    #set align(center)
+    #diagram($
+               G(V) edge("d","=") edge("hook->", script(iota_V)) & colim_(W supset.eq f(f^(-1)(V))) G(W) = f^(-1)_("pre")G(f^(-1)(V)) edge("d",->, script("res")) edge(->, script(h_("pre"))) & F(f^(-1)(V)) edge("d",->, script("res")) \
+               G(V) edge("hook->", script(iota_V), #right) & colim_(W supset.eq f(U))G(W) = f^(-1)_("pre") G(U) edge(->, script(h_("pre")), #right) & F(U).
+             $)
+    #set align(left)  
+    In this diagram, the top part is precisely the map in the previous diagram, while the bottom part is precisely the description for $h_("pre")$ as a map of direct limit's summands, showing that map precisely captures $h_("pre")$.  Hence, we see $Psi Phi(f^(-1)G->^h F)=h$ after sheafification.
+
+    \ 
+
+  + $Phi Psi (G->^ell f_* F) = G->^(psi^Sh)f_* f^(-1)G ->^(f_* f^(-1)ell)f_* f^(-1)f_* F ->^(f_* phi)f_* F$. Which, if using $psi^Sh = f_* alpha compose psi:G->f_* f^(-1)_("pre")G -> f_* f^(-1)G$ and the following diagram:
+    #set align(center)
+    #diagram($
+               f^(-1)_("pre") G edge("d",->, script(alpha)) edge(->,script(f^(-1)_("pre")ell)) & f^(-1)_("pre")f_* F edge("d",->, script(alpha')) edge("dr",->, script(phi))\
+               f^(-1)G edge(->, script(f^(-1)ell), #right) & f^(-1)f_* F edge(->, script(phi^Sh), #right) & F
+             $)
+    #set align(left)
+    t can be rewritten as follows:
+    $ &G->^(psi^Sh)f_* f^(-1)G ->^(f_* f^(-1)ell)f_* f^(-1)f_* F ->^(f_* phi^Sh)f_* F\
+    =&G->^(psi)f_* f^(-1)_("pre")G ->^(f_* alpha)f_* f^(-1)G->^(f_* f^(-1)ell)f_* f^(-1)f_* F->^(f_* phi^Sh)f_* F\
+    =& G->^(psi)f_* f^(-1)_("pre")G ->^(f_* f^(-1)_("pre")ell)f_* f^(-1)_("pre") f_* F ->^(f_* alpha') f_* f^(-1)f_* F ->^(phi^Sh) F $
+] 
