@@ -653,3 +653,35 @@
   After some long as hell computations, we finally showed that the two maps are mutual inverses...Finally, because the definitions rely on functors (and the maps are using universality of direct limits), it is functorial in both arguments. Hence, it's indeed an adjunction.
 ] 
 
+\ 
+
+= ND//19
+#problem[
+  Let $X$ be a topological space, let $Z$ be a closed subset, let $i:Z->X$ be the inclusion, let $U=X\\Z$ be the complementary open subset, and let $j:U->X$ be its inclusion.
+  + Let $F$ be a sheaf on $Z$. Show that the stalk $(i_* F)_p$ of the direct image sheaf on $X$ is $F_p$ if $p in Z$, $0$ if $p in.not Z$. Hence we call $i_* F$ the sheaf obtained by extending $F$ by zero outside $Z$. 
+
+    \
+
+  + Now let $F$ be a sheaf on $U$. Let $j_! F$ be the sheaf on $X$ associated to the presheaf $V mapsto F(V)$ if $V subset.eq U$, $V mapsto 0$ otherwise. Show that the stalk $(j_! F)_p$ is equal to $F_p$ if $p in U$, $0$ if $p in.not U$, and show that $j_! F$ is the only sheaf on $X$ which has this property, and whose restriction to $U$ is $F$. We call $j_! F$ the sheaf obtained by #emph[extending $F$ by zero outside $U$].
+
+    \
+
+  + Now let $F$ be a sheaf on $X$. Show that there is an exact sequence of sheaves on $X$,
+    $ 0->j_! (F|_U)->F->i_* (F|_Z)->0. $
+][
+  + For $p in Z$, we have $(i_* F)_p = colim_(X supset.eq U in.rev p)F(U sect Z)$. However, notice that if we take $F_p = colim_(Z supset.eq U' in.rev p)F(U')$, the two are actually isomorphic because the collection ${p in U' subset.eq Z}$ is cofinal in ${U sect Z | p in U subset.eq X}$ (because of what the open subset in $Z$ is defined using intersection). 
+
+    On the other hand, given $p in U$, notice that for any open neighborhood $p in V$, we have $F(V sect Z)=i_* F(V) ->^("res")i_* F(V sect U)= F(V sect U sect Z)=F(emptyset)=0$, hence this implies in the direct system of $(j_* F)_p = colim_(X supset.eq U in.rev p)F(U sect Z)$, $0$ is cofinal, so the direct limit is $0$.
+
+    \
+
+  + For this, we directly calculate the stalk of the presheaf (as sheafification preserves stalk). Let $j_!^("pre")F$ denotes the presheaf version. Then, for any $p in U$, we have $(j_!^("pre")F)_p = colim_(X supset.eq V in.rev p)j_! F(V)$. Which, because all $j_! F(V) -> j_! F(U sect V)=F(U sect V)$, so we see the open subsets in $U$ are cofinal in this direct system, so $(j_!^("pre")F)_p = colim_(U supset.eq V in.rev p)F(V) = F_p$.
+
+    On the other hand, for any $p in.not U$, notice that any open neighborhood $p in V$ satisfies $V subset.eq.not U$, hence $j_! F(V) = 0$. So, we see $colim_(V in.rev p)j_! F(V) = 0$.
+
+    Finally, suppose a sheaf $G$ satisfies $G|_U = F$ and with all of these stalk property, then there exists a canonical morphism $j_! F->G$ (as for all $V subset.eq U$, we have $F(V) ->^tilde G(V)$ as identity due to the restriction property; on the other hand, if $V subset.eq.not U$, then $0 = j_!^("pre")F(V)->G(V)$ is trivial). These maps induce a morphism of presheaves $j_!^("pre") F->G$, such that it's an isomorphism on all stalk (because outside of $U$ the stalks are both $0$, while in $U$ the stalk is given by $F->G|_U$ which is identity). Hence, the sheafification $j_!F -> G$ must be an isomorphism, just because sheafification preserves maps on stalks (so this morphism is isomorphism on all stalks).
+
+    \ 
+
+  + 
+]
