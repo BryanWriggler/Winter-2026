@@ -556,8 +556,7 @@
 
 \
 
-= 
-D//18
+= D//18
 #problem[
   Let $f:X->Y$ be a continuous map of topological spaces. Show that for any sheaf $F$ on $X$ there is a natural map $f^(-1)f_* F->F$, and for any sheaf $G$ on $Y$ there is a natural map $G->f_* f^(-1)G$. Use these maps to show that there is a natural bijection of sets, for any sheaves $F$ on $X$ and $G$ on $Y$,
   $ Hom_(Sh(X)) (f^(-1)G,F)=Hom_(Sh(Y)) (G,f_* F). $
@@ -648,4 +647,9 @@ D//18
              $)
     #set align(left) 
     So, it indeed agrees with $ell$, showing $Phi Psi(G->^ell f_* F)= G->^ell f_* F$.
+
+  \
+
+  After some long as hell computations, we finally showed that the two maps are mutual inverses...Finally, because the definitions rely on functors (and the maps are using universality of direct limits), it is functorial in both arguments. Hence, it's indeed an adjunction.
 ] 
+
