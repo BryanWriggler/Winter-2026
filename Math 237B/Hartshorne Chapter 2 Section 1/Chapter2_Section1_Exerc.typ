@@ -455,7 +455,9 @@
   + If $0->F'->F->F''->0$ is an exact sequence of sheaves, and if $F'$ is flasque, then $0->F'(U)->F(U)->F''(U)->0$ of abelian groups is also exact.
   + If $0->F'->F->F''->0$ is an exact sequence of sheaves, and if $F'$ and $F$ are flasque, the $F''$ is flasque.
   + If $f:X->Y$ is a continuous map, and if $F$ is a flasque sheaf on $X$, then $f_* F$ is a flasque sheaf on $Y$.
-  + Let $F$ be any sheaf on $X$. We define a new sheaf $G$, called the #emph[sheaf of discontinuous sections of $F$] as follows. For each open set $U subset.eq X$, $G(U)$ is the set of maps $s:U->union.sq.big_(p in U)F_p$ such that for each $p in U$, $s(p) in F_p$. Show that $G$ is a flasque sheaf, and that there is a natural monomorphism $F arrow.hook G$.
+  + Let $F$ be any sheaf on $X$. We define a new sheaf $G$, called the #emph[sheaf of discontinuous sections of $F$] as follows. For each open set $U subset.eq X$, $G(U)$ is the set of maps $s:U->union.sq.big_(p in U)F_p$ such that for each $p in U$, $s(p) in F_p$. Show that $G$ is a flasque sheaf, and that there is a natural monomorphism $F arrow.hook G$. 
+
+  #text(weight: "bold")[Remark:] Part (b) shows that a flasque resolution of a flasque sheaf remains exact under global section; part (e) shows there are enough flasque sheaves to form flasque resolutions in $Sh(X)$.
 ][
   + Suppose $cal(A)$ is a constant sheaf of abelian group $A$, then on each nonempty open subset $U subset.eq X$, because it is irreducible, it's connected. Hence, $cal(A)(U) = Top(U,A) tilde.equiv A$ (with $A$ having discrete topology), showing all restriction maps are identity, hence flasque.
 
@@ -535,3 +537,10 @@
 \ 
 
 = ND //17
+#problem[
+  Let $X$ be a topological space, let $p$ be a point, and let $A$ be an abelian group. Define a sheaf $i_p (A)$ on $X$ as follows: 
+  $ i_p (A)(U) = cases(
+    A quad & p in U,
+    0 & "otherwise"
+  ). $
+][]
